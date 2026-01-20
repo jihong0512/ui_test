@@ -1,0 +1,98 @@
+.dashboard-container {
+  padding: 0;
+}
+
+.feature-card,
+.tech-card {
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.feature-badge,
+.tech-tag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+}
+
+.tech-cover {
+  height: 160px;
+  background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.tech-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tech-stack span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.feature-card:hover,
+.tech-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon,
+.tech-icon {
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon,
+.tech-card:hover .tech-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.feature-card h3,
+.tech-card h2 {
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover h3,
+.tech-card:hover h2 {
+  transform: translateX(4px);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .feature-card,
+  .tech-card {
+    margin-bottom: 16px;
+  }
+  
+  .tech-cover {
+    height: 140px;
+  }
+
+  .feature-icon {
+    font-size: 36px !important;
+  }
+  
+  .tech-icon {
+    font-size: 42px !important;
+  }
+}
+

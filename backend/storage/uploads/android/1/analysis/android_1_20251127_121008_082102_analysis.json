@@ -1,0 +1,21 @@
+{
+  "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_082102.jpg",
+  "file_hash": "53f629c01b400d5b3f4d07b8b3b8f2af",
+  "file_size": 226304,
+  "platform": "android",
+  "processing_time": "2025-12-22T10:08:21.339918",
+  "ocr_analysis": {
+    "success": false,
+    "error": "name 'base64' is not defined",
+    "full_text": "",
+    "timestamp": "2025-12-22T10:08:21.327304"
+  },
+  "vision_analysis": {
+    "success": false,
+    "error": "name 'base64' is not defined",
+    "timestamp": "2025-12-22T10:08:21.327431"
+  },
+  "ui_elements_count": 0,
+  "interactive_elements_count": 0,
+  "text_elements_count": 0
+}

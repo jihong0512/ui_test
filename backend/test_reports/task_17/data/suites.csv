@@ -1,0 +1,4 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"broken","Tue Dec 23 15:55:18 CST 2025","Tue Dec 23 15:55:18 CST 2025","0","","test_99","TestProject_1_web","","","运动活动轮播图管理","测试覆盖28个UI元素"
+"broken","Tue Dec 23 15:55:18 CST 2025","Tue Dec 23 15:55:18 CST 2025","0","","test_100","TestProject_1_web","","","运动记录列表","测试覆盖14个UI元素"
+"broken","Tue Dec 23 15:55:18 CST 2025","Tue Dec 23 15:55:18 CST 2025","0","","test_101","TestProject_1_web","","","运营活动版本发布管理","测试覆盖9个UI元素"

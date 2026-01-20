@@ -1,0 +1,5 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"broken","Tue Dec 23 13:22:32 CST 2025","Tue Dec 23 13:22:32 CST 2025","0","","test_48","TestProject_1_web","","","用户管理踩点","测试覆盖8个UI元素"
+"broken","Tue Dec 23 13:22:32 CST 2025","Tue Dec 23 13:22:32 CST 2025","1","","test_46","TestProject_1_web","","","用户列表","测试覆盖16个UI元素"
+"broken","Tue Dec 23 13:22:33 CST 2025","Tue Dec 23 13:22:33 CST 2025","1","","test_49","TestProject_1_web","","","用户设备列表","测试覆盖72个UI元素"
+"broken","Tue Dec 23 13:22:32 CST 2025","Tue Dec 23 13:22:32 CST 2025","1","","test_47","TestProject_1_web","","","用户心率列表","测试覆盖26个UI元素"

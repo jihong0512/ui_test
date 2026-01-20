@@ -1,0 +1,21 @@
+{
+  "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_024799.png",
+  "file_hash": "b048811570e2e240881fa9282a4faf2f",
+  "file_size": 62346,
+  "platform": "ios",
+  "processing_time": "2025-12-22T10:06:40.765326",
+  "ocr_analysis": {
+    "success": false,
+    "error": "name 'base64' is not defined",
+    "full_text": "",
+    "timestamp": "2025-12-22T10:06:40.758704"
+  },
+  "vision_analysis": {
+    "success": false,
+    "error": "name 'base64' is not defined",
+    "timestamp": "2025-12-22T10:06:40.757544"
+  },
+  "ui_elements_count": 0,
+  "interactive_elements_count": 0,
+  "text_elements_count": 0
+}

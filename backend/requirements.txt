@@ -1,0 +1,100 @@
+# FastAPI核心
+fastapi>=0.115.0  # 更新以兼容新版本pydantic和Python 3.13
+uvicorn[standard]>=0.30.0  # 更新以支持Python 3.13
+pydantic>=2.9.0  # 更新以支持Python 3.13
+pydantic-settings>=2.1.0  # 更新以支持Python 3.13
+
+# 数据库
+sqlalchemy==2.0.23
+aiomysql==0.2.0
+alembic==1.12.1
+pymysql==1.1.0
+
+# Redis和Celery
+redis==5.0.1
+celery==5.3.4
+flower==2.0.1
+
+# Neo4j图数据库
+neo4j==5.15.0
+
+# MinIO对象存储
+minio==7.2.0
+
+# ChromaDB向量数据库
+chromadb==0.4.22
+
+# HTTP客户端
+httpx==0.25.2
+aiohttp==3.9.1
+
+# 认证和安全
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.6
+cryptography>=41.0.0  # 用于敏感信息加密
+
+# AI模型相关
+openai==1.3.7
+anthropic==0.7.7
+dashscope>=1.24.0  # 通义千问（Midscene需要）
+google-generativeai>=0.8.0  # Google Gemini（Midscene需要）
+
+# 图像处理
+Pillow>=10.2.0  # 更新以支持Python 3.13
+opencv-python>=4.8.0,<5.0  # 满足midscene-python要求，同时兼容ultralytics
+numpy>=1.26.0  # 放宽版本限制以支持Python 3.13
+
+# OCR
+paddlepaddle>=3.0.0  # 更新以支持Python 3.13
+paddleocr>=3.0.0  # 使用新版本以兼容更新的opencv-python
+
+# 目标检测
+ultralytics==8.0.227
+
+# PDF处理
+pdfplumber==0.10.3
+
+# Web自动化
+playwright>=1.48.0  # 更新以支持Python 3.13
+selenium==4.15.2
+
+# Midscene Python SDK
+midscene-python>=0.1.0  # 用于生成基于 midscene 的自动化测试脚本
+
+# 移动端自动化
+Appium-Python-Client==3.2.1
+uiautomator2==3.0.1
+tidevice==0.10.0  # iOS设备管理（跨平台，支持Windows）
+pure-python-adb>=0.3.0.dev0  # Android ADB（Midscene需要）
+asyncio-mqtt>=0.16.0  # MQTT支持（Midscene需要）
+
+# 测试框架
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+pytest-html==4.1.1  # HTML 报告生成
+pytest-xdist==3.5.0  # 并行测试
+allure-pytest==2.13.2
+allure-python-commons==2.13.2
+
+# 工具库
+python-dotenv==1.0.0
+loguru==0.7.2
+tenacity==8.2.3
+pyyaml==6.0.1
+jinja2==3.1.2
+
+# 日期时间
+python-dateutil==2.8.2
+pytz==2023.3
+
+# 数据验证
+email-validator==2.1.0
+
+# CORS
+#python-cors==1.0.0
+flask-cors==3.0.10
+# 异步工具
+asyncio==3.4.3
+aiofiles==23.2.1

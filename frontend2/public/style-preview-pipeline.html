@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>流水线风格预览 - UITest Frontend2</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      color: white;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 30px;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ========== 流水线看板样式 ========== */
+    .pipeline-board {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 20px 0;
+    }
+
+    .pipeline-column {
+      min-width: 320px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pipeline-column-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid;
+    }
+
+    .pipeline-column-header.pending { border-color: #f59e0b; }
+    .pipeline-column-header.analyzing { border-color: #3b82f6; }
+    .pipeline-column-header.analyzed { border-color: #10b981; }
+    .pipeline-column-header.failed { border-color: #ef4444; }
+
+    .pipeline-column-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pipeline-column-count {
+      background: #f1f5f9;
+      color: #475569;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .pipeline-card {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .pipeline-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-color: #8b5cf6;
+    }
+
+    .pipeline-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: #8b5cf6;
+      border-radius: 10px 0 0 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .pipeline-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-web { background: #dbeafe; color: #1e40af; }
+    .badge-android { background: #d1fae5; color: #065f46; }
+    .badge-ios { background: #fef3c7; color: #92400e; }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      border: 1px solid #e2e8f0;
+      background: white;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-small:hover {
+      background: #f8fafc;
+      border-color: #8b5cf6;
+      color: #8b5cf6;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    /* ========== 截图流水线示例 ========== */
+    .screenshot-preview {
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    /* ========== 统计卡片 ========== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: #8b5cf6;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 1200px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .pipeline-board {
+        flex-direction: column;
+      }
+      .pipeline-column {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="page-title">流水线风格预览 - UITest Frontend2</h1>
+
+    <!-- 统计卡片 -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">12</div>
+        <div class="stat-label">项目总数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">156</div>
+        <div class="stat-label">截图总数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">89</div>
+        <div class="stat-label">测试用例</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">23</div>
+        <div class="stat-label">测试任务</div>
+      </div>
+    </div>
+
+    <!-- 截图管理 - 流水线看板 -->
+    <h2 style="color: white; margin: 40px 0 20px; font-size: 24px;">截图管理 - 流水线视图</h2>
+    <div class="pipeline-board">
+      <div class="pipeline-column">
+        <div class="pipeline-column-header pending">
+          <div class="pipeline-column-title">
+            <span>⏳ 待分析</span>
+          </div>
+          <div class="pipeline-column-count">8</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="screenshot-preview">截图预览</div>
+          <div class="card-title">登录页面截图</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">分析</button>
+            <button class="btn-small">查看</button>
+          </div>
+        </div>
+        <div class="pipeline-card">
+          <div class="screenshot-preview">截图预览</div>
+          <div class="card-title">商品列表页</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">分析</button>
+            <button class="btn-small">查看</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-column">
+        <div class="pipeline-column-header analyzing">
+          <div class="pipeline-column-title">
+            <span>🔄 分析中</span>
+          </div>
+          <div class="pipeline-column-count">3</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="screenshot-preview">截图预览</div>
+          <div class="card-title">购物车页面</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 65%"></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">查看进度</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-column">
+        <div class="pipeline-column-header analyzed">
+          <div class="pipeline-column-title">
+            <span>✅ 已分析</span>
+          </div>
+          <div class="pipeline-column-count">145</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="screenshot-preview">截图预览</div>
+          <div class="card-title">支付页面</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">生成用例</button>
+            <button class="btn-small">查看</button>
+          </div>
+        </div>
+        <div class="pipeline-card">
+          <div class="screenshot-preview">截图预览</div>
+          <div class="card-title">用户中心</div>
+          <div class="card-meta">
+            <span>项目: Android App</span>
+            <span class="card-badge badge-android">Android</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">生成用例</button>
+            <button class="btn-small">查看</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-column">
+        <div class="pipeline-column-header failed">
+          <div class="pipeline-column-title">
+            <span>❌ 分析失败</span>
+          </div>
+          <div class="pipeline-column-count">0</div>
+        </div>
+        <div style="text-align: center; color: #94a3b8; padding: 40px 0;">
+          暂无失败项
+        </div>
+      </div>
+    </div>
+
+    <!-- 测试用例 - 流水线看板 -->
+    <h2 style="color: white; margin: 40px 0 20px; font-size: 24px;">测试用例 - 流水线视图</h2>
+    <div class="pipeline-board">
+      <div class="pipeline-column">
+        <div class="pipeline-column-header pending">
+          <div class="pipeline-column-title">
+            <span>📝 待生成脚本</span>
+          </div>
+          <div class="pipeline-column-count">15</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="card-title">登录流程测试用例</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="card-meta">
+            <span>用例数: 5</span>
+            <span>更新时间: 2小时前</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">生成脚本</button>
+            <button class="btn-small">编辑</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-column">
+        <div class="pipeline-column-header analyzing">
+          <div class="pipeline-column-title">
+            <span>⚙️ 生成中</span>
+          </div>
+          <div class="pipeline-column-count">2</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="card-title">购物车测试用例</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 45%"></div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">查看进度</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-column">
+        <div class="pipeline-column-header analyzed">
+          <div class="pipeline-column-title">
+            <span>✅ 可执行</span>
+          </div>
+          <div class="pipeline-column-count">72</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="card-title">支付流程测试用例</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="card-meta">
+            <span>用例数: 12</span>
+            <span>脚本已生成</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">执行任务</button>
+            <button class="btn-small">查看脚本</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 测试任务 - 流水线看板 -->
+    <h2 style="color: white; margin: 40px 0 20px; font-size: 24px;">测试任务 - 流水线视图</h2>
+    <div class="pipeline-board">
+      <div class="pipeline-column">
+        <div class="pipeline-column-header pending">
+          <div class="pipeline-column-title">
+            <span>⏸️ 排队中</span>
+          </div>
+          <div class="pipeline-column-count">3</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="card-title">登录测试任务 #1234</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="card-meta">
+            <span>等待执行...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-column">
+        <div class="pipeline-column-header analyzing">
+          <div class="pipeline-column-title">
+            <span>▶️ 运行中</span>
+          </div>
+          <div class="pipeline-column-count">5</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="card-title">购物车测试任务 #1235</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 78%"></div>
+          </div>
+          <div class="card-meta" style="margin-top: 8px;">
+            <span>进度: 78% (15/19)</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">查看日志</button>
+            <button class="btn-small">停止</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-column">
+        <div class="pipeline-column-header analyzed">
+          <div class="pipeline-column-title">
+            <span>✅ 成功</span>
+          </div>
+          <div class="pipeline-column-count">12</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="card-title">支付测试任务 #1230</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="card-meta">
+            <span>通过率: 100% (19/19)</span>
+            <span>完成时间: 10分钟前</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">查看报告</button>
+            <button class="btn-small">重新执行</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-column">
+        <div class="pipeline-column-header failed">
+          <div class="pipeline-column-title">
+            <span>❌ 失败</span>
+          </div>
+          <div class="pipeline-column-count">3</div>
+        </div>
+        <div class="pipeline-card">
+          <div class="card-title">登录测试任务 #1228</div>
+          <div class="card-meta">
+            <span>项目: Web商城</span>
+            <span class="card-badge badge-web">Web</span>
+          </div>
+          <div class="card-meta">
+            <span>通过率: 85% (17/20)</span>
+            <span>失败: 3个用例</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn-small">查看报告</button>
+            <button class="btn-small">重试</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

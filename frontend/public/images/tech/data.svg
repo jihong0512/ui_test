@@ -1,0 +1,17 @@
+<svg width="600" height="320" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-data" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4FACFE"/>
+      <stop offset="100%" stop-color="#00F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" rx="32" fill="url(#grad-data)"/>
+  <ellipse cx="180" cy="160" rx="90" ry="120" fill="rgba(255,255,255,0.12)"/>
+  <ellipse cx="180" cy="160" rx="60" ry="85" fill="rgba(255,255,255,0.18)"/>
+  <path d="M340 120 h140 v40 h-140 z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="4"/>
+  <path d="M340 180 h140 v40 h-140 z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="4"/>
+  <text x="320" y="110" font-family="Helvetica Neue, Arial" font-size="38" fill="#fff" font-weight="600">Data Fabric</text>
+  <text x="320" y="160" font-family="Helvetica Neue, Arial" font-size="20" fill="rgba(255,255,255,0.85)">MySQL · Milvus · MinIO · Chroma</text>
+  <text x="320" y="205" font-family="Helvetica Neue, Arial" font-size="16" fill="rgba(255,255,255,0.75)">结构化 & 向量化双引擎</text>
+</svg>
+

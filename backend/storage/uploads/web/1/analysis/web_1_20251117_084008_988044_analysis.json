@@ -1,0 +1,21 @@
+{
+  "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_084008_988044.png",
+  "file_hash": "d98b74a7f2344450f7eabc94dc3c3960",
+  "file_size": 328017,
+  "platform": "web",
+  "processing_time": "2025-12-22T10:07:30.939282",
+  "ocr_analysis": {
+    "success": false,
+    "error": "name 'base64' is not defined",
+    "full_text": "",
+    "timestamp": "2025-12-22T10:07:30.936414"
+  },
+  "vision_analysis": {
+    "success": false,
+    "error": "name 'base64' is not defined",
+    "timestamp": "2025-12-22T10:07:30.936801"
+  },
+  "ui_elements_count": 0,
+  "interactive_elements_count": 0,
+  "text_elements_count": 0
+}

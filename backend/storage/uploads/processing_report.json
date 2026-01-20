@@ -1,0 +1,2889 @@
+{
+  "processing_summary": {
+    "total_files": 496,
+    "valid_files": 494,
+    "processed_successfully": 224,
+    "failed": 0,
+    "skipped": 270,
+    "platform_distribution": {
+      "ios": 117,
+      "web": 66,
+      "android": 311
+    }
+  },
+  "detailed_results": [
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_618885.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 105195
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_887968.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 78759
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_115963.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 138886
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_024799.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 62346
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_244980.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 91358
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_771011.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 284423
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_079925.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 48356
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_938960.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 69130
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_684099.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 122932
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_051465.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 215241
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_796089.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 121289
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_701647.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 84004
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_067263.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 42295
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_906094.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 89821
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_029791.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 84677
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_807138.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 273590
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_879828.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 76137
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_871253.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 70011
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_072964.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 164030
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_267686.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 76137
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_694571.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 40770
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_611779.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 79155
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_206051.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 247976
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_287201.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 64602
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_849052.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 242316
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_834287.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 389724
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_152052.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 86981
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_922631.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 66381
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_740240.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 131211
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_351330.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 142101
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_329300.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 80731
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_108571.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 121257
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_175226.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 228045
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_008958.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 77910
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_365909.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 87704
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_060376.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 107495
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_126900.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 125033
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_105908_018233.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 85746
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_752364.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 129005
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/ios/4/ios_4_20251118_122216_915352.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 92911
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_368529.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 128538
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_145574.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 420162
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_329173.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 289649
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_115183.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 68322
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_274923.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 492318
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_187208.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 328017
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_084009_249477.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 307846
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_126770.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 143204
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_084009_266905.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 125659
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_084008_988044.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 328017
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_377800.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 116677
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_136465.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 88972
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_287363.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 393338
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_339699.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 283879
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_158037.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 207450
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_084008_959907.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 260072
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_084009_184595.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 198419
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_084009_201649.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 100922
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_299237.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 601500
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_395433.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 144552
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_084008_975589.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 91268
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_085609_202698.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 7520949
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/web/1/web_1_20251117_084009_307502.png",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 104625
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_123487.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 148587
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_415275.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 230954
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_876082.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 349160
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_653143.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 494410
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_157606.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 287621
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_351490.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 206098
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_295981.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 95919
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_151172.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 194290
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_304971.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 377400
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_203317.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 259986
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_533803.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 606866
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_641948.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 423731
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_559761.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 540320
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_066678.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 229225
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_309309.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 304333
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_434628.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 359102
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_743315.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 188292
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_568407.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 215149
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_364404.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 111195
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_968563.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 349424
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_275430.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 126253
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_246950.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 574137
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_330929.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 250147
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_752972.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 428310
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_180263.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 222032
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_924066.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 119028
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_587560.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 265854
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_383794.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 353553
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_445173.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 447966
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_691367.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 577780
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_734718.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 1045600
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_619265.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 500170
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_764568.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 401642
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_404059.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 362451
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_143104.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 331364
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_979322.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 280057
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_482200.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 540811
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_506868.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 609827
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_218718.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 205547
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_373060.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 361592
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_912448.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 428200
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_618576.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 224868
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_557781.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 206402
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_584089.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 493200
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_798319.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 624045
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_165894.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 221772
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_320747.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 268937
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_324169.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 175939
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_469775.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 589366
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_798824.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 225196
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_341451.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 174547
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_053328.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 655678
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_931261.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 650895
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_315558.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 199416
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_956207.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 514763
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_899609.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 419013
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_044642.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 137738
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_285405.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 122005
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_341225.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 286431
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_299813.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 178115
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_247734.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 208188
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_493631.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 612466
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_661749.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 624684
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_082102.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 226304
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_704452.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 689648
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_832237.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 317243
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_630697.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 475006
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_953924.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 386769
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_866510.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 453064
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_262759.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 234072
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_717759.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 1045919
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_233884.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 224601
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_902336.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 988833
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_287474.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 141472
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_456636.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 618187
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_385713.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 179066
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_546382.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 652237
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_035081.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 156750
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_854562.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 497790
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_790887.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 117812
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_132076.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 180728
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_208298.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 288975
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_776197.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 481026
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_026350.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 138073
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_820006.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 493979
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_002796.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 680980
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_830097.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 168880
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_888120.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 451442
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_132962.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 215252
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_284861.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 100954
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_782861.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 117723
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_404501.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 197445
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_272503.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 495169
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_067633.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 234817
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_092219.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 147837
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_422810.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 224845
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_305320.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 248599
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_195880.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 217709
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_732024.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 173279
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_764591.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 527115
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_359348.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 174924
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_141493.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 253281
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_608912.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 210163
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_235133.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 187173
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_183588.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 230522
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_332646.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 330544
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_628387.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 158048
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_191488.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 238462
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_258064.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 546693
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_221792.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 148566
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_607184.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 499437
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_885522.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 854903
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_083338.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 167551
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_105924.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 361944
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_812421.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 107965
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_678236.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 646907
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_751505.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 545991
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_274865.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 293488
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_520608.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 642764
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_637850.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 187158
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_877365.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 123937
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_842308.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 495506
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_016268.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 356325
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_991267.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 449132
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_111856.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 202335
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_945010.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 394519
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_342663.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 258340
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_075964.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 95652
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_965237.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 683770
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_096278.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 106389
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_595407.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 465659
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_263671.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 254035
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_292443.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 106087
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_649245.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 360359
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_294984.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 196322
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_933675.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 249046
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_414682.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 151390
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_362567.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 353102
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_352473.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 243035
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_919618.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 429089
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_319923.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 669271
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_775127.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 117211
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_978715.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 546833
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_120644.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 312095
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_170073.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 172074
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_333045.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 168174
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_572738.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 468549
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_819510.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 206736
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121007_808116.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 495094
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_100696.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 224050
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_368440.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 831537
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_597829.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 306297
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121056_943425.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 378548
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_665204.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 694906
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121008_350532.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 180318
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_378345.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 117354
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121158_578346.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 186769
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_395839.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 123759
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_787479.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 427437
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121057_371412.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 117040
+    },
+    {
+      "status": "success",
+      "file_path": "/Users/mac/AITestProject/uitest/backend/storage/uploads/android/1/android_1_20251127_121131_393599.jpg",
+      "ui_elements_count": 0,
+      "interactive_elements_count": 0,
+      "ocr_text_length": 0,
+      "file_size": 345721
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    },
+    {
+      "status": "skipped",
+      "reason": "already_processed"
+    }
+  ],
+  "processing_time": "2025-12-22T10:10:03.889654"
+}

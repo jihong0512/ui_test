@@ -1,0 +1,28 @@
+# 测试框架依赖
+# 这些依赖用于运行自动化测试框架
+
+# pytest 核心
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+pytest-html==4.1.1  # HTML 报告生成
+pytest-xdist==3.5.0  # 并行测试
+
+# Allure 报告
+allure-pytest==2.13.2
+allure-python-commons==2.13.2
+
+# Web 自动化
+playwright==1.40.0
+selenium==4.15.2
+
+# Android 自动化
+appium-python-client==3.1.0
+
+# Midscene Python SDK
+# 注意：如果使用项目内的 midscene，可以注释掉这一行
+# midscene-python>=0.1.0
+
+# 安装 Playwright 浏览器
+# 运行测试前需要执行: playwright install
+

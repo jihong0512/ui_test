@@ -1,0 +1,17 @@
+<svg width="600" height="320" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-backend" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6D365"/>
+      <stop offset="100%" stop-color="#FDA085"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" rx="32" fill="url(#grad-backend)"/>
+  <path d="M120 90 h160 v140 h-160 z" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M320 120 h160 v40 h-160 z" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="4" stroke-dasharray="12 12"/>
+  <path d="M320 180 h160 v40 h-160 z" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="4" stroke-dasharray="12 12"/>
+  <circle cx="200" cy="160" r="26" fill="rgba(255,255,255,0.25)"/>
+  <text x="150" y="235" font-family="Helvetica Neue, Arial" font-size="20" fill="rgba(255,255,255,0.85)">FastAPI · Celery · Redis</text>
+  <text x="320" y="150" font-family="Helvetica Neue, Arial" font-size="42" fill="#fff" font-weight="600">Service Mesh</text>
+  <text x="320" y="205" font-family="Helvetica Neue, Arial" font-size="18" fill="rgba(255,255,255,0.8)">任务调度 / 异步流水线</text>
+</svg>
+

@@ -1,0 +1,4 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"broken","Tue Dec 23 15:35:16 CST 2025","Tue Dec 23 15:35:16 CST 2025","0","","test_97","TestProject_1_web","","","跳绳固件管理列表","测试覆盖11个UI元素"
+"broken","Tue Dec 23 15:35:16 CST 2025","Tue Dec 23 15:35:16 CST 2025","1","","test_96","TestProject_1_web","","","登录页","测试覆盖5个UI元素"
+"broken","Tue Dec 23 15:35:16 CST 2025","Tue Dec 23 15:35:16 CST 2025","1","","test_98","TestProject_1_web","","","跳绳子活动列表","测试覆盖7个UI元素"

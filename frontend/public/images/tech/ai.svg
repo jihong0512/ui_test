@@ -1,0 +1,18 @@
+<svg width="600" height="320" viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-ai" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C471F5"/>
+      <stop offset="100%" stop-color="#FA71CD"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="320" rx="32" fill="url(#grad-ai)"/>
+  <g fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2">
+    <path d="M120 160 h80 v-60 h80 v120 h-80 v-40 h-80z"/>
+    <path d="M420 90 a70 70 0 1 1 0 140 a70 70 0 1 1 0 -140" />
+  </g>
+  <circle cx="420" cy="160" r="55" fill="rgba(255,255,255,0.18)"/>
+  <text x="140" y="140" font-family="Helvetica Neue, Arial" font-size="42" fill="#fff" font-weight="600">AI Engine</text>
+  <text x="140" y="190" font-family="Helvetica Neue, Arial" font-size="22" fill="rgba(255,255,255,0.9)">Qwen-VL · DeepSeek · YOLOv8 · PaddleOCR</text>
+  <text x="140" y="225" font-family="Helvetica Neue, Arial" font-size="16" fill="rgba(255,255,255,0.75)">视觉 + 语言多模态推理链路</text>
+</svg>
+

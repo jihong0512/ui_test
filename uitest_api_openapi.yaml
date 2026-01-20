@@ -1,0 +1,2760 @@
+openapi: 3.0.3
+info:
+  title: UI智能自动化测试平台 API 文档
+  description: UI智能自动化测试平台核心管理接口，包括认证、项目、截图、测试用例、测试任务等基础管理功能
+  version: 1.0.0
+paths:
+  /:
+    get:
+      summary: Root
+      description: 根路径
+      operationId: root__get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /health:
+    get:
+      summary: Health Check
+      description: 健康检查
+      operationId: health_check_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /api/v1/auth/register:
+    post:
+      tags:
+      - 认证
+      summary: Register
+      description: 注册新用户
+      operationId: register_api_v1_auth_register_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/login:
+    post:
+      tags:
+      - 认证
+      summary: Login
+      description: 用户登录
+      operationId: login_api_v1_auth_login_post
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Body_login_api_v1_auth_login_post'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/me:
+    get:
+      tags:
+      - 认证
+      summary: Read Users Me
+      description: 获取当前用户信息
+      operationId: read_users_me_api_v1_auth_me_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+      security:
+      - OAuth2PasswordBearer: []
+  /api/v1/projects/:
+    post:
+      tags:
+      - 项目
+      summary: Create Project
+      description: 创建新项目
+      operationId: create_project_api_v1_projects__post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - 项目
+      summary: List Projects
+      description: 获取项目列表（支持分页，优先使用 Redis 列表缓存）
+      operationId: list_projects_api_v1_projects__get
+      parameters:
+      - name: platform
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Platform
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProjectResponse'
+                title: Response List Projects Api V1 Projects  Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/projects/{project_id}:
+    put:
+      tags:
+      - 项目
+      summary: Update Project
+      description: 更新项目
+      operationId: update_project_api_v1_projects__project_id__put
+      parameters:
+      - name: project_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Project Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - 项目
+      summary: Delete Project
+      description: 删除项目
+      operationId: delete_project_api_v1_projects__project_id__delete
+      parameters:
+      - name: project_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Project Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/screenshots/:
+    get:
+      tags:
+      - 截图
+      summary: List Screenshots
+      description: 获取截图列表（分页，优先从 Redis 列表缓存获取）
+      operationId: list_screenshots_api_v1_screenshots__get
+      parameters:
+      - name: project_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Project Id
+      - name: platform
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Platform
+      - name: task_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Task Id
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScreenshotResponse'
+                title: Response List Screenshots Api V1 Screenshots  Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/screenshots/{screenshot_id}:
+    put:
+      tags:
+      - 截图
+      summary: Update Screenshot
+      description: 更新截图元信息
+      operationId: update_screenshot_api_v1_screenshots__screenshot_id__put
+      parameters:
+      - name: screenshot_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Screenshot Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateScreenshotRequest'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScreenshotResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - 截图
+      summary: Delete Screenshot
+      description: 删除截图
+      operationId: delete_screenshot_api_v1_screenshots__screenshot_id__delete
+      parameters:
+      - name: screenshot_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Screenshot Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/screenshots/upload:
+    post:
+      tags:
+      - 截图
+      summary: Upload Screenshots
+      description: '上传多个截图文件
+
+
+        支持批量上传，文件会存储到MinIO，元数据存储到数据库和Redis。
+
+        所有文件I/O操作（本地保存、MinIO上传）采用异步多线程方式执行，不阻塞前端。
+
+        分析任务通过Celery异步触发，在后台多线程并发处理，不阻塞接口响应。'
+      operationId: upload_screenshots_api_v1_screenshots_upload_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_upload_screenshots_api_v1_screenshots_upload_post'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/ScreenshotResponse'
+                type: array
+                title: Response Upload Screenshots Api V1 Screenshots Upload Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/test-cases/:
+    post:
+      tags:
+      - 测试用例
+      summary: Create Test Case
+      description: 创建测试用例
+      operationId: create_test_case_api_v1_test_cases__post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestCaseCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestCaseResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - 测试用例
+      summary: List Test Cases
+      description: 获取测试用例列表（分页，优先使用 Redis 列表缓存）
+      operationId: list_test_cases_api_v1_test_cases__get
+      parameters:
+      - name: project_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Project Id
+      - name: platform
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Platform
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - $ref: '#/components/schemas/TestCaseStatus'
+          - type: 'null'
+          title: Status
+      - name: task_name
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Task Name
+      - name: screenshot_name
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Screenshot Name
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+          title: Page
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 20
+          title: Page Size
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedResponse_TestCaseResponse_'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/test-cases/generate:
+    post:
+      tags:
+      - 测试用例
+      summary: Generate Test Case
+      description: 基于截图生成测试用例
+      operationId: generate_test_case_api_v1_test_cases_generate_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerateTestCaseRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestCaseResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/test-cases/{test_case_id}:
+    put:
+      tags:
+      - 测试用例
+      summary: Update Test Case
+      description: 更新测试用例
+      operationId: update_test_case_api_v1_test_cases__test_case_id__put
+      parameters:
+      - name: test_case_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Test Case Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestCaseUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestCaseResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - 测试用例
+      summary: Delete Test Case
+      description: 删除测试用例
+      operationId: delete_test_case_api_v1_test_cases__test_case_id__delete
+      parameters:
+      - name: test_case_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Test Case Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/test-tasks/:
+    post:
+      tags:
+      - 测试任务
+      summary: Create Test Task
+      description: 创建测试任务
+      operationId: create_test_task_api_v1_test_tasks__post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestTaskCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestTaskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    get:
+      tags:
+      - 测试任务
+      summary: List Test Tasks
+      description: 获取测试任务列表
+      operationId: list_test_tasks_api_v1_test_tasks__get
+      parameters:
+      - name: project_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Project Id
+      - name: platform
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Platform
+      - name: status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+      - name: task_status
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Task Status
+      - name: skip
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Skip
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 200
+          minimum: 1
+          default: 50
+          title: Limit
+      - name: summary_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+          description: 仅返回任务统计摘要，减少大列表传输
+          default: false
+          title: Summary Only
+        description: 仅返回任务统计摘要，减少大列表传输
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TestTaskResponse'
+                title: Response List Test Tasks Api V1 Test Tasks  Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/test-tasks/{task_id}/start:
+    post:
+      tags:
+      - 测试任务
+      summary: Start Test Task
+      description: 启动测试任务
+      operationId: start_test_task_api_v1_test_tasks__task_id__start_post
+      parameters:
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Task Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestTaskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/test-tasks/{task_id}/retry:
+    post:
+      tags:
+      - 测试任务
+      summary: Retry Test Task
+      description: 重试测试任务
+      operationId: retry_test_task_api_v1_test_tasks__task_id__retry_post
+      parameters:
+      - name: task_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Task Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestTaskResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    AnalyzeScreenshotsRequest:
+      properties:
+        screenshot_ids:
+          items:
+            type: integer
+          type: array
+          title: Screenshot Ids
+      type: object
+      required:
+      - screenshot_ids
+      title: AnalyzeScreenshotsRequest
+      description: 分析截图请求模型
+    BatchDebugRequest:
+      properties:
+        test_cases:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Test Cases
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        collect_only:
+          type: boolean
+          title: Collect Only
+          default: true
+        timeout:
+          type: integer
+          title: Timeout
+          default: 60
+      type: object
+      required:
+      - test_cases
+      - platform
+      title: BatchDebugRequest
+      description: 批量调试请求模型
+    BatchDeleteRequest:
+      properties:
+        screenshot_ids:
+          items:
+            type: integer
+          type: array
+          title: Screenshot Ids
+      type: object
+      required:
+      - screenshot_ids
+      title: BatchDeleteRequest
+      description: 批量删除请求
+    BatchOperationRequest:
+      properties:
+        entity_type:
+          type: string
+          title: Entity Type
+          description: 实体类型：test_case, test_task
+        entity_ids:
+          items:
+            type: integer
+          type: array
+          title: Entity Ids
+          description: 实体ID列表
+        operation:
+          type: string
+          title: Operation
+          description: 操作类型：delete, execute, update
+        update_data:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Update Data
+          description: 更新数据（仅用于update操作）
+        shard_size:
+          anyOf:
+          - type: integer
+            maximum: 500.0
+            minimum: 1.0
+          - type: 'null'
+          title: Shard Size
+          description: 分片大小，默认100；用于限制单批次处理量，避免长事务
+      type: object
+      required:
+      - entity_type
+      - entity_ids
+      - operation
+      title: BatchOperationRequest
+      description: 批量操作请求
+    BatchOperationResponse:
+      properties:
+        operation_id:
+          type: integer
+          title: Operation Id
+        operation_type:
+          type: string
+          title: Operation Type
+        entity_type:
+          type: string
+          title: Entity Type
+        total_count:
+          type: integer
+          title: Total Count
+        success_count:
+          type: integer
+          title: Success Count
+        failed_count:
+          type: integer
+          title: Failed Count
+        status:
+          type: string
+          title: Status
+        result:
+          additionalProperties: true
+          type: object
+          title: Result
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - operation_id
+      - operation_type
+      - entity_type
+      - total_count
+      - success_count
+      - failed_count
+      - status
+      - result
+      - created_at
+      title: BatchOperationResponse
+      description: 批量操作响应
+    Body_login_api_v1_auth_login_post:
+      properties:
+        grant_type:
+          anyOf:
+          - type: string
+            pattern: ^password$
+          - type: 'null'
+          title: Grant Type
+        username:
+          type: string
+          title: Username
+        password:
+          type: string
+          format: password
+          title: Password
+        scope:
+          type: string
+          title: Scope
+          default: ''
+        client_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Client Id
+        client_secret:
+          anyOf:
+          - type: string
+          - type: 'null'
+          format: password
+          title: Client Secret
+      type: object
+      required:
+      - username
+      - password
+      title: Body_login_api_v1_auth_login_post
+    Body_recognize_uploaded_screenshot_api_v1_screenshot_recognition_recognize_upload_post:
+      properties:
+        file:
+          type: string
+          format: binary
+          title: File
+      type: object
+      required:
+      - file
+      title: Body_recognize_uploaded_screenshot_api_v1_screenshot_recognition_recognize_upload_post
+    Body_upload_screenshots_api_v1_screenshots_upload_post:
+      properties:
+        project_id:
+          type: integer
+          title: Project Id
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        files:
+          items:
+            type: string
+            format: binary
+          type: array
+          title: Files
+      type: object
+      required:
+      - project_id
+      - platform
+      - files
+      title: Body_upload_screenshots_api_v1_screenshots_upload_post
+    CrawlAndroidRequest:
+      properties:
+        project_id:
+          type: integer
+          title: Project Id
+        package:
+          type: string
+          title: Package
+        activity:
+          type: string
+          title: Activity
+        username:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Username
+        password:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Password
+      type: object
+      required:
+      - project_id
+      - package
+      - activity
+      title: CrawlAndroidRequest
+      description: Android爬取请求模型
+    CrawlWebRequest:
+      properties:
+        project_id:
+          type: integer
+          title: Project Id
+        url:
+          type: string
+          title: Url
+        username:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Username
+        password:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Password
+      type: object
+      required:
+      - project_id
+      - url
+      title: CrawlWebRequest
+      description: Web爬取请求模型
+    CreateScenarioFromTestsRequest:
+      properties:
+        name:
+          type: string
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        test_case_ids:
+          items:
+            type: integer
+          type: array
+          title: Test Case Ids
+        scenario_config:
+          additionalProperties: true
+          type: object
+          title: Scenario Config
+          default: {}
+      type: object
+      required:
+      - name
+      - test_case_ids
+      title: CreateScenarioFromTestsRequest
+      description: 从测试用例创建场景请求模型
+    CreateScenarioRequest:
+      properties:
+        name:
+          type: string
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        test_case_ids:
+          items:
+            type: integer
+          type: array
+          title: Test Case Ids
+        scenario_config:
+          additionalProperties: true
+          type: object
+          title: Scenario Config
+          default: {}
+      type: object
+      required:
+      - name
+      - test_case_ids
+      title: CreateScenarioRequest
+      description: 创建场景请求模型
+    CreateScenarioScriptTaskRequest:
+      properties:
+        project_id:
+          type: integer
+          title: Project Id
+        task_name:
+          type: string
+          title: Task Name
+        screenshot_ids:
+          anyOf:
+          - items:
+              type: integer
+            type: array
+          - type: 'null'
+          title: Screenshot Ids
+        platform:
+          type: string
+          title: Platform
+        generation_config:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Generation Config
+      type: object
+      required:
+      - project_id
+      - task_name
+      - platform
+      title: CreateScenarioScriptTaskRequest
+      description: 创建场景化脚本生成任务请求
+    DebugRecordResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        test_case_id:
+          type: integer
+          title: Test Case Id
+        scenario_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Scenario Name
+        original_script:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Original Script
+        modified_script:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Modified Script
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        status:
+          $ref: '#/components/schemas/DebugStatus'
+        exit_code:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Exit Code
+        stdout:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Stdout
+        stderr:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Stderr
+        debug_log:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Debug Log
+        execution_time:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Execution Time
+        error_message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Message
+        extra_metadata:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Extra Metadata
+        created_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Created By
+        celery_task_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Celery Task Id
+        progress:
+          type: integer
+          title: Progress
+        started_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Started At
+        completed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Completed At
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+      - id
+      - test_case_id
+      - scenario_name
+      - original_script
+      - modified_script
+      - platform
+      - status
+      - exit_code
+      - stdout
+      - stderr
+      - debug_log
+      - execution_time
+      - error_message
+      - extra_metadata
+      - created_by
+      - celery_task_id
+      - progress
+      - started_at
+      - completed_at
+      - created_at
+      - updated_at
+      title: DebugRecordResponse
+      description: 调试记录响应模型
+    DebugRequest:
+      properties:
+        test_case_id:
+          type: integer
+          title: Test Case Id
+        scenario_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Scenario Name
+        modified_script:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Modified Script
+        collect_only:
+          type: boolean
+          title: Collect Only
+          default: true
+        timeout:
+          type: integer
+          title: Timeout
+          default: 60
+        device_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Device Id
+        device_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Device Type
+      type: object
+      required:
+      - test_case_id
+      title: DebugRequest
+      description: 调试请求模型
+    DebugStatus:
+      type: string
+      enum:
+      - pending
+      - running
+      - paused
+      - success
+      - failed
+      - cancelled
+      title: DebugStatus
+      description: 调试状态
+    DeviceRegisterRequest:
+      properties:
+        device_id:
+          type: string
+          title: Device Id
+        device_info:
+          additionalProperties: true
+          type: object
+          title: Device Info
+      type: object
+      required:
+      - device_id
+      - device_info
+      title: DeviceRegisterRequest
+      description: 设备注册请求模型
+    DeviceResponse:
+      properties:
+        device_id:
+          type: string
+          title: Device Id
+        platform:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Platform
+        status:
+          type: string
+          title: Status
+        capabilities:
+          additionalProperties: true
+          type: object
+          title: Capabilities
+        registered_at:
+          type: string
+          title: Registered At
+      type: object
+      required:
+      - device_id
+      - platform
+      - status
+      - capabilities
+      - registered_at
+      title: DeviceResponse
+      description: 设备响应模型
+    DistributedTestRequest:
+      properties:
+        test_case_ids:
+          items:
+            type: integer
+          type: array
+          title: Test Case Ids
+        execution_config:
+          additionalProperties: true
+          type: object
+          title: Execution Config
+        project_id:
+          type: integer
+          title: Project Id
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+      type: object
+      required:
+      - test_case_ids
+      - execution_config
+      - project_id
+      - platform
+      title: DistributedTestRequest
+      description: 分布式测试请求模型
+    DistributedTestResponse:
+      properties:
+        execution_id:
+          type: string
+          title: Execution Id
+        success:
+          type: boolean
+          title: Success
+        total_tests:
+          type: integer
+          title: Total Tests
+        passed_tests:
+          type: integer
+          title: Passed Tests
+        failed_tests:
+          type: integer
+          title: Failed Tests
+        success_rate:
+          type: number
+          title: Success Rate
+        execution_time:
+          type: number
+          title: Execution Time
+        resource_results:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Resource Results
+        schedule_info:
+          additionalProperties: true
+          type: object
+          title: Schedule Info
+      type: object
+      required:
+      - execution_id
+      - success
+      - total_tests
+      - passed_tests
+      - failed_tests
+      - success_rate
+      - execution_time
+      - resource_results
+      - schedule_info
+      title: DistributedTestResponse
+      description: 分布式测试响应模型
+    ElementLocationRequest:
+      properties:
+        screenshot_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Screenshot Id
+        screenshot_path:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Screenshot Path
+        element_description:
+          type: string
+          title: Element Description
+      type: object
+      required:
+      - element_description
+      title: ElementLocationRequest
+      description: 元素定位请求
+    ExecutionType:
+      type: string
+      enum:
+      - immediate
+      - scheduled
+      title: ExecutionType
+      description: 执行类型
+    GenerateTestCaseRequest:
+      properties:
+        project_id:
+          type: integer
+          title: Project Id
+        screenshot_ids:
+          items:
+            type: integer
+          type: array
+          title: Screenshot Ids
+        test_scenario:
+          type: string
+          title: Test Scenario
+          default: 基本功能测试
+      type: object
+      required:
+      - project_id
+      - screenshot_ids
+      title: GenerateTestCaseRequest
+      description: 生成测试用例请求模型
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    OrchestrateExecutionRequest:
+      properties:
+        scenario_names:
+          items:
+            type: string
+          type: array
+          title: Scenario Names
+        execution_config:
+          additionalProperties: true
+          type: object
+          title: Execution Config
+          default:
+            execution_mode: sequential
+            max_retries: 3
+      type: object
+      required:
+      - scenario_names
+      title: OrchestrateExecutionRequest
+      description: 编排执行请求模型
+    OrchestrateExecutionResponse:
+      properties:
+        success:
+          type: boolean
+          title: Success
+        execution_plan:
+          additionalProperties: true
+          type: object
+          title: Execution Plan
+        execution_results:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Execution Results
+        consolidated_results:
+          additionalProperties: true
+          type: object
+          title: Consolidated Results
+        execution_time:
+          type: number
+          title: Execution Time
+        timestamp:
+          type: string
+          title: Timestamp
+      type: object
+      required:
+      - success
+      - execution_plan
+      - execution_results
+      - consolidated_results
+      - execution_time
+      - timestamp
+      title: OrchestrateExecutionResponse
+      description: 编排执行响应模型
+    OrganizeTestCasesRequest:
+      properties:
+        test_case_ids:
+          items:
+            type: integer
+          type: array
+          title: Test Case Ids
+        organization_strategy:
+          type: string
+          title: Organization Strategy
+          default: functional
+      type: object
+      required:
+      - test_case_ids
+      title: OrganizeTestCasesRequest
+      description: 组织测试用例请求模型
+    OrganizeTestCasesResponse:
+      properties:
+        organization_strategy:
+          type: string
+          title: Organization Strategy
+        organized_groups:
+          additionalProperties:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+          type: object
+          title: Organized Groups
+        dependency_analysis:
+          additionalProperties: true
+          type: object
+          title: Dependency Analysis
+        total_tests:
+          type: integer
+          title: Total Tests
+        group_count:
+          type: integer
+          title: Group Count
+      type: object
+      required:
+      - organization_strategy
+      - organized_groups
+      - dependency_analysis
+      - total_tests
+      - group_count
+      title: OrganizeTestCasesResponse
+      description: 组织测试用例响应模型
+    PaginatedResponse_TestCaseResponse_:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/TestCaseResponse'
+          type: array
+          title: Items
+          description: 数据列表
+        total:
+          type: integer
+          title: Total
+          description: 总记录数
+        page:
+          type: integer
+          title: Page
+          description: 当前页码
+        page_size:
+          type: integer
+          title: Page Size
+          description: 每页数量
+        total_pages:
+          type: integer
+          title: Total Pages
+          description: 总页数
+        has_next:
+          type: boolean
+          title: Has Next
+          description: 是否有下一页
+        has_prev:
+          type: boolean
+          title: Has Prev
+          description: 是否有上一页
+      type: object
+      required:
+      - items
+      - total
+      - page
+      - page_size
+      - total_pages
+      - has_next
+      - has_prev
+      title: PaginatedResponse[TestCaseResponse]
+    PlatformEnum:
+      type: string
+      enum:
+      - web
+      - android
+      - ios
+      title: PlatformEnum
+      description: 平台枚举
+    ProjectCreate:
+      properties:
+        name:
+          type: string
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        config:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Config
+      type: object
+      required:
+      - name
+      - platform
+      title: ProjectCreate
+      description: 项目创建模型
+    ProjectResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        name:
+          type: string
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        config:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Config
+        created_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Created By
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+      - id
+      - name
+      - description
+      - platform
+      - config
+      - created_by
+      - created_at
+      - updated_at
+      title: ProjectResponse
+      description: 项目响应模型
+    ProjectUpdate:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        config:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Config
+      type: object
+      title: ProjectUpdate
+      description: 项目更新模型
+    RecognitionRequest:
+      properties:
+        screenshot_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Screenshot Id
+        screenshot_path:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Screenshot Path
+        recognition_type:
+          type: string
+          title: Recognition Type
+          default: full
+      type: object
+      title: RecognitionRequest
+      description: 识别请求
+    ScenarioResponse:
+      properties:
+        name:
+          type: string
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        test_cases:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Test Cases
+        execution_order:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Execution Order
+        created_at:
+          type: string
+          title: Created At
+        config:
+          additionalProperties: true
+          type: object
+          title: Config
+      type: object
+      required:
+      - name
+      - description
+      - test_cases
+      - execution_order
+      - created_at
+      - config
+      title: ScenarioResponse
+      description: 场景响应模型
+    ScenarioScriptTaskListItem:
+      properties:
+        id:
+          type: integer
+          title: Id
+        project_id:
+          type: integer
+          title: Project Id
+        task_name:
+          type: string
+          title: Task Name
+        status:
+          type: string
+          title: Status
+        total_scenarios:
+          type: integer
+          title: Total Scenarios
+        completed_scenarios:
+          type: integer
+          title: Completed Scenarios
+        current_scenario:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Current Scenario
+        progress_percentage:
+          type: number
+          title: Progress Percentage
+        platform:
+          type: string
+          title: Platform
+        generated_test_case_ids:
+          anyOf:
+          - items:
+              type: integer
+            type: array
+          - type: 'null'
+          title: Generated Test Case Ids
+        error_message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Message
+        celery_task_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Celery Task Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        started_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Started At
+        completed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Completed At
+      type: object
+      required:
+      - id
+      - project_id
+      - task_name
+      - status
+      - total_scenarios
+      - completed_scenarios
+      - current_scenario
+      - progress_percentage
+      - platform
+      - error_message
+      - celery_task_id
+      - created_at
+      - started_at
+      - completed_at
+      title: ScenarioScriptTaskListItem
+      description: 列表接口使用的轻量化任务响应，去掉体积巨大的场景详情
+    ScenarioScriptTaskResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        project_id:
+          type: integer
+          title: Project Id
+        task_name:
+          type: string
+          title: Task Name
+        status:
+          type: string
+          title: Status
+        total_scenarios:
+          type: integer
+          title: Total Scenarios
+        completed_scenarios:
+          type: integer
+          title: Completed Scenarios
+        current_scenario:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Current Scenario
+        progress_percentage:
+          type: number
+          title: Progress Percentage
+        platform:
+          type: string
+          title: Platform
+        scenarios:
+          anyOf:
+          - items:
+              additionalProperties: true
+              type: object
+            type: array
+          - type: 'null'
+          title: Scenarios
+        generated_test_case_ids:
+          anyOf:
+          - items:
+              type: integer
+            type: array
+          - type: 'null'
+          title: Generated Test Case Ids
+        error_message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Message
+        celery_task_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Celery Task Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        started_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Started At
+        completed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Completed At
+      type: object
+      required:
+      - id
+      - project_id
+      - task_name
+      - status
+      - total_scenarios
+      - completed_scenarios
+      - current_scenario
+      - progress_percentage
+      - platform
+      - scenarios
+      - error_message
+      - celery_task_id
+      - created_at
+      - started_at
+      - completed_at
+      title: ScenarioScriptTaskResponse
+      description: 场景化脚本生成任务响应（含完整场景信息，仅详情接口使用）
+    ScenarioSelectionRequest:
+      properties:
+        test_case_ids:
+          items:
+            type: integer
+          type: array
+          title: Test Case Ids
+      type: object
+      required:
+      - test_case_ids
+      title: ScenarioSelectionRequest
+      description: 场景选择请求模型
+    ScreenshotResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        project_id:
+          type: integer
+          title: Project Id
+        project_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Project Name
+        task_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Task Id
+        file_path:
+          type: string
+          title: File Path
+        minio_path:
+          type: string
+          title: Minio Path
+        file_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: File Name
+        page_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Page Title
+        page_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Page Url
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        meta_data:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Meta Data
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        presigned_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Presigned Url
+        file_exists:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: File Exists
+        analysis_summary:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Analysis Summary
+        ai_test_script:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Ai Test Script
+      type: object
+      required:
+      - id
+      - project_id
+      - file_path
+      - minio_path
+      - page_title
+      - page_url
+      - platform
+      - meta_data
+      - created_at
+      title: ScreenshotResponse
+      description: 截图响应模型
+    ScriptDebugRequest:
+      properties:
+        script_content:
+          type: string
+          title: Script Content
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        collect_only:
+          type: boolean
+          title: Collect Only
+          default: true
+        timeout:
+          type: integer
+          title: Timeout
+          default: 60
+      type: object
+      required:
+      - script_content
+      - platform
+      title: ScriptDebugRequest
+      description: 脚本调试请求
+    ScriptGenerationTaskCreate:
+      properties:
+        name:
+          type: string
+          title: Name
+        project_id:
+          type: integer
+          title: Project Id
+        platform:
+          type: string
+          title: Platform
+        screenshot_ids:
+          anyOf:
+          - items:
+              type: integer
+            type: array
+          - type: 'null'
+          title: Screenshot Ids
+      type: object
+      required:
+      - name
+      - project_id
+      - platform
+      title: ScriptGenerationTaskCreate
+      description: 脚本生成任务创建模型
+    ScriptGenerationTaskResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        name:
+          type: string
+          title: Name
+        project_id:
+          type: integer
+          title: Project Id
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        status:
+          $ref: '#/components/schemas/TaskStatus'
+        progress:
+          type: integer
+          title: Progress
+        result:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Result
+        error_message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Message
+        started_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Started At
+        completed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Completed At
+        created_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Created By
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+      - id
+      - name
+      - project_id
+      - platform
+      - status
+      - progress
+      - result
+      - error_message
+      - started_at
+      - completed_at
+      - created_by
+      - created_at
+      - updated_at
+      title: ScriptGenerationTaskResponse
+      description: 脚本生成任务响应模型
+    ScriptValidationRequest:
+      properties:
+        script_content:
+          type: string
+          title: Script Content
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+      type: object
+      required:
+      - script_content
+      - platform
+      title: ScriptValidationRequest
+      description: 脚本语法校验请求
+    TaskDiagnosticResponse:
+      properties:
+        task_id:
+          type: integer
+          title: Task Id
+        task_name:
+          type: string
+          title: Task Name
+        status:
+          type: string
+          title: Status
+        error_message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Message
+        progress:
+          type: integer
+          title: Progress
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        started_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Started At
+        completed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Completed At
+        diagnostic_info:
+          additionalProperties: true
+          type: object
+          title: Diagnostic Info
+        suggestions:
+          items:
+            type: string
+          type: array
+          title: Suggestions
+        sg_task_info:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Sg Task Info
+      type: object
+      required:
+      - task_id
+      - task_name
+      - status
+      - error_message
+      - progress
+      - created_at
+      - started_at
+      - completed_at
+      - diagnostic_info
+      - suggestions
+      title: TaskDiagnosticResponse
+      description: 任务诊断响应模型
+    TaskStatus:
+      type: string
+      enum:
+      - pending
+      - running
+      - paused
+      - completed
+      - failed
+      - cancelled
+      title: TaskStatus
+      description: 任务状态
+    TemplatesResponse:
+      properties:
+        templates:
+          additionalProperties:
+            additionalProperties:
+              type: string
+            type: object
+          type: object
+          title: Templates
+      type: object
+      required:
+      - templates
+      title: TemplatesResponse
+      description: 模板列表响应模型
+    TestCaseCreate:
+      properties:
+        project_id:
+          type: integer
+          title: Project Id
+        name:
+          type: string
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        test_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Test Type
+          default: functional
+      type: object
+      required:
+      - project_id
+      - name
+      - platform
+      title: TestCaseCreate
+      description: 测试用例创建模型
+    TestCaseResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        project_id:
+          type: integer
+          title: Project Id
+        name:
+          type: string
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        test_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Test Type
+        script_content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Script Content
+        script_language:
+          type: string
+          title: Script Language
+        status:
+          $ref: '#/components/schemas/TestCaseStatus'
+        created_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Created By
+        script_generation_task_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Script Generation Task Id
+        script_generation_task_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Script Generation Task Name
+        screenshot_names:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Screenshot Names
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+      - id
+      - project_id
+      - name
+      - description
+      - platform
+      - test_type
+      - script_content
+      - script_language
+      - status
+      - created_by
+      - created_at
+      - updated_at
+      title: TestCaseResponse
+      description: 测试用例响应模型
+    TestCaseStatus:
+      type: string
+      enum:
+      - draft
+      - active
+      - archived
+      title: TestCaseStatus
+      description: 测试用例状态
+    TestCaseUpdate:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        script_content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Script Content
+        status:
+          anyOf:
+          - $ref: '#/components/schemas/TestCaseStatus'
+          - type: 'null'
+      type: object
+      title: TestCaseUpdate
+      description: 测试用例更新模型
+    TestTaskCreate:
+      properties:
+        name:
+          type: string
+          title: Name
+        project_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Project Id
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        test_case_ids:
+          anyOf:
+          - items:
+              type: integer
+            type: array
+          - type: 'null'
+          title: Test Case Ids
+        execution_type:
+          $ref: '#/components/schemas/ExecutionType'
+          default: immediate
+        scheduled_time:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Scheduled Time
+        device_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Device Id
+        device_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Device Type
+      type: object
+      required:
+      - name
+      - platform
+      title: TestTaskCreate
+      description: 测试任务创建模型
+    TestTaskResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        name:
+          type: string
+          title: Name
+        project_id:
+          type: integer
+          title: Project Id
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        test_case_ids:
+          items:
+            type: integer
+          type: array
+          title: Test Case Ids
+        execution_type:
+          $ref: '#/components/schemas/ExecutionType'
+        scheduled_time:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Scheduled Time
+        status:
+          $ref: '#/components/schemas/TaskStatus'
+        progress:
+          type: integer
+          title: Progress
+        result:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Result
+        error_message:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Error Message
+        started_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Started At
+        completed_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Completed At
+        created_by:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Created By
+        task_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Task Type
+          default: test
+        crawl_config:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Crawl Config
+        screenshot_count:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Screenshot Count
+          default: 0
+        total_screenshots:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Total Screenshots
+          default: 0
+        device_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Device Id
+        device_type:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Device Type
+        execution_log:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Execution Log
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+      - id
+      - name
+      - project_id
+      - platform
+      - execution_type
+      - scheduled_time
+      - status
+      - progress
+      - result
+      - error_message
+      - started_at
+      - completed_at
+      - created_by
+      - created_at
+      - updated_at
+      title: TestTaskResponse
+      description: 测试任务响应模型
+    TestTaskUpdate:
+      properties:
+        name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Name
+        status:
+          anyOf:
+          - $ref: '#/components/schemas/TaskStatus'
+          - type: 'null'
+        scheduled_time:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Scheduled Time
+      type: object
+      title: TestTaskUpdate
+      description: 测试任务更新模型
+    Token:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        token_type:
+          type: string
+          title: Token Type
+      type: object
+      required:
+      - access_token
+      - token_type
+      title: Token
+      description: Token响应模型
+    UpdateScreenshotRequest:
+      properties:
+        page_title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Page Title
+        page_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Page Url
+        meta_data:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Meta Data
+      type: object
+      title: UpdateScreenshotRequest
+      description: 更新截图请求
+    UpdateTestCaseOrderRequest:
+      properties:
+        test_case_ids:
+          items:
+            type: integer
+          type: array
+          title: Test Case Ids
+      type: object
+      required:
+      - test_case_ids
+      title: UpdateTestCaseOrderRequest
+      description: 更新测试用例顺序请求
+    UsageStatsResponse:
+      properties:
+        qwen_vl_daily:
+          type: integer
+          title: Qwen Vl Daily
+        qwen_vl_hourly:
+          type: integer
+          title: Qwen Vl Hourly
+        deepseek_tokens_daily:
+          type: integer
+          title: Deepseek Tokens Daily
+        deepseek_tokens_hourly:
+          type: integer
+          title: Deepseek Tokens Hourly
+        limits:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Limits
+        timestamp:
+          type: string
+          title: Timestamp
+      type: object
+      required:
+      - qwen_vl_daily
+      - qwen_vl_hourly
+      - deepseek_tokens_daily
+      - deepseek_tokens_hourly
+      - limits
+      - timestamp
+      title: UsageStatsResponse
+      description: 使用统计响应模型
+    UserCreate:
+      properties:
+        username:
+          type: string
+          title: Username
+        email:
+          type: string
+          title: Email
+        password:
+          type: string
+          title: Password
+      type: object
+      required:
+      - username
+      - email
+      - password
+      title: UserCreate
+      description: 用户创建模型
+    UserResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        username:
+          type: string
+          title: Username
+        email:
+          type: string
+          title: Email
+        is_active:
+          type: boolean
+          title: Is Active
+        is_superuser:
+          type: boolean
+          title: Is Superuser
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - username
+      - email
+      - is_active
+      - is_superuser
+      - created_at
+      title: UserResponse
+      description: 用户响应模型
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+    VisualTestRequest:
+      properties:
+        project_id:
+          type: integer
+          title: Project Id
+        platform:
+          $ref: '#/components/schemas/PlatformEnum'
+        test_config:
+          additionalProperties: true
+          type: object
+          title: Test Config
+        screenshot_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Screenshot Id
+      type: object
+      required:
+      - project_id
+      - platform
+      - test_config
+      title: VisualTestRequest
+      description: 视觉测试请求模型
+    VisualTestResponse:
+      properties:
+        test_id:
+          type: string
+          title: Test Id
+        test_name:
+          type: string
+          title: Test Name
+        success:
+          type: boolean
+          title: Success
+        overall_score:
+          type: number
+          title: Overall Score
+        layout_validation:
+          additionalProperties: true
+          type: object
+          title: Layout Validation
+        color_validation:
+          additionalProperties: true
+          type: object
+          title: Color Validation
+        icon_validation:
+          additionalProperties: true
+          type: object
+          title: Icon Validation
+        visual_consistency:
+          additionalProperties: true
+          type: object
+          title: Visual Consistency
+        responsive_design:
+          additionalProperties: true
+          type: object
+          title: Responsive Design
+        errors:
+          items:
+            type: string
+          type: array
+          title: Errors
+        warnings:
+          items:
+            type: string
+          type: array
+          title: Warnings
+        timestamp:
+          type: string
+          title: Timestamp
+      type: object
+      required:
+      - test_id
+      - test_name
+      - success
+      - overall_score
+      - layout_validation
+      - color_validation
+      - icon_validation
+      - visual_consistency
+      - responsive_design
+      - errors
+      - warnings
+      - timestamp
+      title: VisualTestResponse
+      description: 视觉测试响应模型
+  securitySchemes:
+    OAuth2PasswordBearer:
+      type: oauth2
+      flows:
+        password:
+          scopes: {}
+          tokenUrl: /api/v1/auth/login
+servers:
+- url: http://localhost:8007
+  description: uitest本地测试环境服务器

@@ -1,0 +1,595 @@
+openapi: 3.0.3
+info:
+  title: UI智能自动化测试平台 API 文档
+  description: UI智能自动化测试平台核心管理接口，包括认证、项目、截图、测试用例、测试任务等基础管理功能
+  version: 1.0.0
+servers:
+  - url: http://localhost:8007
+    description: uitest本地测试环境服务器
+paths:
+  # 1. 健康检查
+  /health:
+    get:
+      summary: 健康检查
+      description: 检查服务是否正常运行
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+
+  # 2. 用户注册
+  /api/v1/auth/register:
+    post:
+      summary: 用户注册
+      description: 注册新用户账号
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - username
+              - email
+              - password
+              properties:
+                username:
+                  type: string
+                  example: testuser
+                email:
+                  type: string
+                  example: test@example.com
+                password:
+                  type: string
+                  format: password
+                  example: password123
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  username:
+                    type: string
+                    example: testuser
+                  email:
+                    type: string
+                    example: test@example.com
+                  is_active:
+                    type: boolean
+                    example: true
+                  created_at:
+                    type: string
+                    format: date-time
+
+  # 3. 用户登录
+  /api/v1/auth/login:
+    post:
+      summary: 用户登录
+      description: 用户登录获取访问令牌
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - username
+              - password
+              properties:
+                username:
+                  type: string
+                  example: testuser
+                password:
+                  type: string
+                  format: password
+                  example: password123
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+                  token_type:
+                    type: string
+                    example: bearer
+
+  # 4. 获取当前用户信息
+  /api/v1/auth/me:
+    get:
+      summary: 获取当前用户信息
+      description: 获取当前登录用户的详细信息
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  username:
+                    type: string
+                    example: testuser
+                  email:
+                    type: string
+                    example: test@example.com
+                  is_active:
+                    type: boolean
+                    example: true
+                  created_at:
+                    type: string
+                    format: date-time
+
+  # 5. 项目管理（创建和列表）
+  /api/v1/projects/:
+    post:
+      summary: 创建项目
+      description: 创建新的测试项目
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              - platform
+              properties:
+                name:
+                  type: string
+                  example: Web测试项目
+                description:
+                  type: string
+                  example: Web应用自动化测试项目
+                platform:
+                  type: string
+                  enum:
+                  - web
+                  - android
+                  - ios
+                  example: web
+                config:
+                  type: object
+                  example: {}
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  name:
+                    type: string
+                    example: Web测试项目
+                  platform:
+                    type: string
+                    example: web
+                  created_at:
+                    type: string
+                    format: date-time
+    get:
+      summary: 获取项目列表
+      description: 获取项目列表，支持分页和平台筛选
+      parameters:
+      - name: platform
+        in: query
+        schema:
+          type: string
+        description: 平台筛选：web/android/ios
+      - name: skip
+        in: query
+        schema:
+          type: integer
+          default: 0
+        description: 跳过数量
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+        description: 返回数量
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    name:
+                      type: string
+                      example: Web测试项目
+                    platform:
+                      type: string
+                      example: web
+                    created_at:
+                      type: string
+                      format: date-time
+
+  # 6. 上传截图
+  /api/v1/screenshots/upload:
+    post:
+      summary: 上传截图
+      description: 上传多个截图文件，支持批量上传
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    project_id:
+                      type: integer
+                      example: 1
+                    file_name:
+                      type: string
+                      example: screenshot.png
+                    platform:
+                      type: string
+                      example: web
+                    created_at:
+                      type: string
+                      format: date-time
+
+  # 7. 获取截图列表
+  /api/v1/screenshots/:
+    get:
+      summary: 获取截图列表
+      description: 分页获取截图列表，支持按项目和平台筛选
+      parameters:
+      - name: project_id
+        in: query
+        schema:
+          type: integer
+        description: 项目ID
+      - name: platform
+        in: query
+        schema:
+          type: string
+        description: 平台筛选
+      - name: skip
+        in: query
+        schema:
+          type: integer
+          default: 0
+        description: 跳过数量
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+        description: 返回数量
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    project_id:
+                      type: integer
+                      example: 1
+                    file_name:
+                      type: string
+                      example: screenshot.png
+                    platform:
+                      type: string
+                      example: web
+                    created_at:
+                      type: string
+                      format: date-time
+
+  # 8. 测试用例管理（创建和列表）
+  /api/v1/test-cases/:
+    post:
+      summary: 创建测试用例
+      description: 创建新的测试用例
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - project_id
+              - name
+              - platform
+              properties:
+                project_id:
+                  type: integer
+                  example: 1
+                name:
+                  type: string
+                  example: 登录功能测试
+                description:
+                  type: string
+                  example: 测试用户登录功能
+                platform:
+                  type: string
+                  enum:
+                  - web
+                  - android
+                  - ios
+                  example: web
+                test_type:
+                  type: string
+                  example: functional
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  name:
+                    type: string
+                    example: 登录功能测试
+                  platform:
+                    type: string
+                    example: web
+                  status:
+                    type: string
+                    example: active
+                  created_at:
+                    type: string
+                    format: date-time
+    get:
+      summary: 获取测试用例列表
+      description: 分页获取测试用例列表，支持多种筛选条件
+      parameters:
+      - name: project_id
+        in: query
+        schema:
+          type: integer
+        description: 项目ID
+      - name: platform
+        in: query
+        schema:
+          type: string
+        description: 平台筛选
+      - name: page
+        in: query
+        schema:
+          type: integer
+          default: 1
+        description: 页码
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          default: 20
+        description: 每页数量
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          example: 1
+                        name:
+                          type: string
+                          example: 登录功能测试
+                        platform:
+                          type: string
+                          example: web
+                        status:
+                          type: string
+                          example: active
+                  total:
+                    type: integer
+                    example: 10
+                  page:
+                    type: integer
+                    example: 1
+                  page_size:
+                    type: integer
+                    example: 20
+
+  # 9. 生成测试用例
+  /api/v1/test-cases/generate:
+    post:
+      summary: 生成测试用例
+      description: 基于截图自动生成测试用例
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - project_id
+              - screenshot_ids
+              properties:
+                project_id:
+                  type: integer
+                  example: 1
+                screenshot_ids:
+                  type: array
+                  items:
+                    type: integer
+                  example:
+                  - 1
+                  - 2
+                  - 3
+                test_scenario:
+                  type: string
+                  example: 基本功能测试
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  name:
+                    type: string
+                    example: 自动生成的测试用例
+                  platform:
+                    type: string
+                    example: web
+                  created_at:
+                    type: string
+                    format: date-time
+
+  # 10. 测试任务管理（创建和列表）
+  /api/v1/test-tasks/:
+    post:
+      summary: 创建测试任务
+      description: 创建新的测试任务
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              - platform
+              properties:
+                name:
+                  type: string
+                  example: 登录功能测试任务
+                project_id:
+                  type: integer
+                  example: 1
+                platform:
+                  type: string
+                  enum:
+                  - web
+                  - android
+                  - ios
+                  example: web
+                test_case_ids:
+                  type: array
+                  items:
+                    type: integer
+                  example:
+                  - 1
+                  - 2
+                  - 3
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    example: 1
+                  name:
+                    type: string
+                    example: 登录功能测试任务
+                  platform:
+                    type: string
+                    example: web
+                  status:
+                    type: string
+                    example: pending
+                  created_at:
+                    type: string
+                    format: date-time
+    get:
+      summary: 获取测试任务列表
+      description: 获取测试任务列表，支持多种筛选条件
+      parameters:
+      - name: project_id
+        in: query
+        schema:
+          type: integer
+        description: 项目ID
+      - name: platform
+        in: query
+        schema:
+          type: string
+        description: 平台筛选
+      - name: status
+        in: query
+        schema:
+          type: string
+        description: 状态筛选
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    name:
+                      type: string
+                      example: 登录功能测试任务
+                    platform:
+                      type: string
+                      example: web
+                    status:
+                      type: string
+                      example: pending
+                    progress:
+                      type: integer
+                      example: 0
+

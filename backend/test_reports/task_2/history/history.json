@@ -1,0 +1,1 @@
+{"4de6cf5fa5bee38953f7a56f9a8d8623":{"statistic":{"failed":0,"broken":1,"skipped":0,"passed":0,"unknown":0,"total":1},"items":[{"uid":"d94026d68359816b","status":"broken","statusDetails":"AttributeError: 'async_generator' object has no attribute 'ai_action'","time":{"start":1764302119188,"stop":1764302119189,"duration":1}}]}}
